@@ -41,21 +41,23 @@ Brand: adopted md-claude brand change 20261208-one-yellow
   compiles the working tree as it stands. Steps in `docs/changelog.md` →
   Deploy procedure.
 
-## Current state (20261207)
+## Current state (20261209)
 
 - The GitHub repo is **`Amhazing-Pty-Ltd/Jumbuck`** (renamed from `JBall`
-  on 20261207; the old name redirects). The hosts moved to `jumbuck` the
-  same day; the Worker names and the npm package stay `jball`. Default
-  branch `dev`.
-- **Last cut: v0.1.0** (20261207), the first release: the release branch
-  `v0.1.0` sits at 800cd6a. **Last ff: 4f7ffc5** (20261207), the address
-  move.
-- **Both environments are live**, deployed by hand from the session.
-  Production is at `jumbuck.amhazinggames.com` (moved on the ff of
-  20261207, 4f7ffc5, version 907eef11) and dev at
-  `jumbuck-dev.amhazinggames.com`. `jball.` and `jball-dev.` redirect to
-  them, and `tools/test/moved.mjs` proved an installed copy moves itself on
-  both. The drive passed 49/49 against the new production address.
+  on 20261207; the old name redirects, and a restarted session's clone can
+  come back pointing at it: `git remote set-url origin
+  https://github.com/Amhazing-Pty-Ltd/Jumbuck.git`). The hosts moved to
+  `jumbuck` the same day; the Worker names and the npm package stay `jball`.
+  Default branch `dev`.
+- **Last cut: v0.2.0** (20261209): sound, kelpies, the turning paddock, the
+  cog and the corner button. The release branch `v0.2.0` sits at 4912854;
+  `v0.1.0` at 800cd6a. **Last ff: 4912854** (20261209, the cut's own ff).
+- **Both environments are live**, deployed by hand from the session, and
+  both run 4912854: production at `jumbuck.amhazinggames.com` (version
+  bb5aef3e) and dev at `jumbuck-dev.amhazinggames.com` (version 4734953f).
+  `jball.` and `jball-dev.` redirect to them, and `tools/test/moved.mjs`
+  proved an installed copy moves itself on both. The drive passed 89/89
+  against each.
 - No accounts, no D1, no leaderboard yet: the Worker serves the PWA, answers
   `/api/health` and keeps dev out of search.
 - Uptime: dash watches production at the new address (`shared/monitors.ts`,
@@ -93,7 +95,7 @@ frame.
 | `src/sound/` | sound effects: recipes as data (`sounds.ts`), the synth (`synth.ts`), the player (`sfx.ts`) |
 | `src/lib/settings.ts`, `controls.ts` | sound and button settings, each one JSON value in TinyBase |
 | `src/ui/Settings.tsx` | the settings panel (in the cog's pause dialog and from the menu) |
-| `tools/sounds/render.mjs` | `npm run sounds`: every sound to a WAV, failing if one would clip |
+| `tools/sounds/render.mjs` | `npm run sounds`: every sound to a WAV, and every mix that can start together, failing if one would clip |
 | `tools/test/update.mjs` | the update check: a new build reaches a returning player |
 | `tools/deploy-gate.mjs` | refuses a deploy that isn't exactly the remote branch |
 | `tools/icons/` | the icon master (`art.svg.mjs`) and `npm run icons` |
