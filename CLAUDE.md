@@ -63,11 +63,12 @@ Brand: adopted md-claude brand change 20261208-one-yellow
   `/api/health` and keeps dev out of search.
 - **Google Play app** (20261218, Merino's pattern): a Trusted Web Activity,
   so the store app is the live site and every ff reaches it. Built, and both
-  sites serve their asset links (Google's check: linked); not yet on Play: the Amhazing organisation account (shared with
-  Merino) needs a D-U-N-S number first. Never set
+  sites serve their asset links (Google's check: linked). On Play in
+  internal testing since 20261218 (the first bundle uploaded). Never set
   `enableSiteSettingsShortcut` false (the app crashes at launch). The
   upload keystore is Harry's and never in git; Play's app signing
-  fingerprint goes into `shared/play.ts` after the first upload. Data safety: no data collected (`docs/play-listing.md`). The target
+  fingerprint (65:92:F7…) is in `shared/play.ts` beside the upload key
+  (20261218; on dev, production gets it at the next ff). Data safety: no data collected (`docs/play-listing.md`). The target
   audience (Families policy) is Harry's call (`docs/play-store.md`).
 - Uptime: dash watches production at the new address (`shared/monitors.ts`,
   live since dash's ff of 20261209 at 3800087, version 2b77d6af; first

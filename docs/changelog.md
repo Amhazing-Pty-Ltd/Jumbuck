@@ -8,9 +8,11 @@ All notable changes to Jumbuck (repo `Amhazing-Pty-Ltd/Jumbuck`, hosts
 
 ### Deploy steps
 
-- **After the first Play upload:** add Play's app signing SHA-256 to
-  `shared/play.ts` (production `fingerprints`) and deploy production, or the
-  Play-installed app shows a browser bar.
+- **On the next ff:** production's asset links gain Play's app signing key
+  (done in `shared/play.ts`). After the deploy, check
+  `/.well-known/assetlinks.json` lists both keys and Google's
+  `assetlinks:check` says `linked` for Play's key, or the Play-installed app
+  keeps its browser bar.
 
 ### Changed
 

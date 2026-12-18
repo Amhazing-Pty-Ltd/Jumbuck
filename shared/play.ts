@@ -24,6 +24,13 @@ export interface PlayApp {
  */
 const UPLOAD_KEY = '54:A6:B9:1A:B1:74:24:9E:C6:5B:3B:E9:4F:21:0F:BA:B6:27:1F:C0:3D:0A:D1:35:46:EB:B6:95:26:34:B2:18'
 
+/**
+ * Play's app signing key for com.amhazinggames.jumbuck (Play Console → Test
+ * and release → App integrity → App signing; read 20261218 after the first
+ * internal testing upload). One key for every track.
+ */
+const PLAY_SIGNING_KEY = '65:92:F7:22:C3:1C:82:53:24:56:9E:6D:A7:C8:B7:71:C5:42:AB:39:F4:C8:89:B8:3C:E4:76:B9:E0:18:DC:FC'
+
 export const PLAY_APPS: Record<'dev' | 'production', PlayApp> = {
   dev: {
     packageId: 'com.amhazinggames.jumbuck.dev',
@@ -32,10 +39,9 @@ export const PLAY_APPS: Record<'dev' | 'production', PlayApp> = {
   },
   production: {
     packageId: 'com.amhazinggames.jumbuck',
-    // Add Play's app signing key here (Play Console → Test and release →
-    // App integrity → App signing) once the first bundle is uploaded: Play
-    // re-signs what players install, so without it the app shows a browser bar.
-    fingerprints: [UPLOAD_KEY],
+    // Play re-signs what players install, so its app signing key goes beside
+    // the upload key, or the Play-installed app shows a browser bar.
+    fingerprints: [UPLOAD_KEY, PLAY_SIGNING_KEY],
     storeUrl: null,
   },
 }
