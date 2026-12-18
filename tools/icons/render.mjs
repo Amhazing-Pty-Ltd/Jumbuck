@@ -16,6 +16,8 @@ const jobs = [
   // iOS renders transparency as black: the touch icon is opaque and square.
   { file: 'apple-touch-icon.png', size: 180, rounded: false },
   { file: 'favicon-32.png', size: 32, rounded: true },
+  // Google Play's store icon: a full, opaque square; Play rounds the corners itself.
+  { file: '../android/listing/play-icon-512.png', size: 512, rounded: false },
 ]
 
 writeFileSync('public/favicon.svg', iconSvg({ size: 64, rounded: true }) + '\n')

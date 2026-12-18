@@ -13,7 +13,7 @@ attract-mode player, so every fence and claim is real.
 | Tags | Arcade, Casual, Offline, Single player |
 | Website | https://amhazinggames.com/ |
 | Privacy policy | https://amhazinggames.com/privacy-policy/ |
-| Icon (512 x 512) | `public/icon-512.png` |
+| Icon (512 x 512) | `android/listing/play-icon-512.png` (a full opaque square: Play rounds the corners itself; `npm run icons` makes it) |
 | Feature graphic (1024 x 500) | `android/listing/feature-graphic.png` |
 | Phone screenshots (1080 x 1920) | `android/listing/phone-*.png`, in name order |
 | 7-inch tablet screenshots (1920 x 1080) | `android/listing/tablet7-*.png`, in name order |
