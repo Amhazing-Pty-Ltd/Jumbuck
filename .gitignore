@@ -16,3 +16,8 @@ dev-dist/
 test-results/
 shots/
 .DS_Store
+
+# Android app builds (tools/play/build.mjs): generated, and never the keystore
+/android/build/
+*.jks
+*.keystore

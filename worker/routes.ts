@@ -1,3 +1,4 @@
+import { assetLinks, playAppFor } from '../shared/play'
 import { APP_VERSION } from '../shared/version'
 import type { Env } from './env'
 
@@ -78,6 +79,12 @@ export async function routeRequest(request: Request, env: Env): Promise<Response
   }
   if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404)
   if (url.pathname === '/robots.txt') return robots(env)
+  if (url.pathname === '/.well-known/assetlinks.json') {
+    // Lets the Play app open this site full screen (shared/play.ts). Public, so cacheable.
+    return new Response(JSON.stringify(assetLinks(playAppFor(env.APP_ENV))), {
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=3600', 'Access-Control-Allow-Origin': '*' },
+    })
+  }
 
   const res = await env.ASSETS.fetch(request)
   if (env.APP_ENV === 'production') return res

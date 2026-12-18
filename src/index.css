@@ -357,3 +357,10 @@ body {
     transition: none;
   }
 }
+
+/* The Google Play badge on the menu (src/lib/playStore.ts): Google's own
+   artwork, which carries its own clear space, so no padding of ours. */
+.play-badge {
+  align-self: center;
+  line-height: 0;
+}

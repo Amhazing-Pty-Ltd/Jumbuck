@@ -16,6 +16,7 @@
     "update-check": "node tools/test/update.mjs",
     "icons": "node tools/icons/render.mjs",
     "sounds": "node tools/sounds/render.mjs",
+    "play:build": "node tools/play/build.mjs",
     "predeploy:dev": "node tools/deploy-gate.mjs dev",
     "deploy:dev": "wrangler deploy --env=\"\"",
     "predeploy:production": "node tools/deploy-gate.mjs main",

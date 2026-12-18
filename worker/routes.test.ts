@@ -21,6 +21,20 @@ describe('worker routes', () => {
     expect(await res.json()).toEqual({ ok: true, app: 'jball', env: 'production', version: APP_VERSION })
   })
 
+  it('vouches for each environment\'s Play app at /.well-known/assetlinks.json', async () => {
+    for (const [appEnv, pkg] of [['production', 'com.amhazinggames.jumbuck'], ['dev', 'com.amhazinggames.jumbuck.dev']] as const) {
+      const res = await get('/.well-known/assetlinks.json', appEnv)
+      expect(res.status).toBe(200)
+      expect(res.headers.get('Content-Type')).toContain('application/json')
+      const [statement] = (await res.json()) as { relation: string[]; target: { namespace: string; package_name: string; sha256_cert_fingerprints: string[] } }[]
+      expect(statement.relation).toEqual(['delegate_permission/common.handle_all_urls'])
+      expect(statement.target.namespace).toBe('android_app')
+      expect(statement.target.package_name).toBe(pkg)
+      expect(statement.target.sha256_cert_fingerprints.length).toBeGreaterThan(0)
+      for (const f of statement.target.sha256_cert_fingerprints) expect(f).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/)
+    }
+  })
+
   it('404s any other API path as JSON', async () => {
     const res = await get('/api/nope')
     expect(res.status).toBe(404)

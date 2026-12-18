@@ -17,6 +17,7 @@ import { store } from './store/store'
 import { HowToPlay } from './ui/HowToPlay'
 import { DirButton, Hud } from './ui/Hud'
 import { SettingsPanel } from './ui/Settings'
+import { offerPlayApp, playContext } from './lib/playStore'
 
 type Screen = 'menu' | 'play' | 'paused' | 'cleared' | 'over'
 
@@ -46,6 +47,7 @@ export default function App(): ReactElement {
   /** Settings opened from the menu (in play, the cog's pause dialog holds them). */
   const [menuSettings, setMenuSettings] = useState(false)
   const controls = useControlSettings()
+  const [playApp] = useState(playContext)
   const touch = useIsTouch()
   // What the cleared and game-over dialogs show, copied when the event lands so
   // a dialog fading out never shows the next game's numbers.
@@ -178,6 +180,11 @@ export default function App(): ReactElement {
                   Settings
                 </Button>
               </Group>
+              {offerPlayApp(playApp) && playApp.storeUrl && (
+                <a className="play-badge" href={playApp.storeUrl} target="_blank" rel="noopener">
+                  <img src="/google-play-badge.png" alt="Get it on Google Play" width={161} height={62} />
+                </a>
+              )}
               {best.length > 0 && (
                 <div className="menu-scores">
                   <Text size="sm" fw={700} ta="center" mb={4}>

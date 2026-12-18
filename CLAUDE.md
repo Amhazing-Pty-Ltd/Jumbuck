@@ -60,6 +60,14 @@ Brand: adopted md-claude brand change 20261208-one-yellow
   against each.
 - No accounts, no D1, no leaderboard yet: the Worker serves the PWA, answers
   `/api/health` and keeps dev out of search.
+- **Google Play app** (20261218, Merino's pattern): a Trusted Web Activity,
+  so the store app is the live site and every ff reaches it. Built and on
+  dev, not yet on Play: the Amhazing organisation account (shared with
+  Merino) needs a D-U-N-S number first. Never set
+  `enableSiteSettingsShortcut` false (the app crashes at launch). The
+  upload keystore is Harry's and never in git; Play's app signing
+  fingerprint goes into `shared/play.ts` after the first upload. The target
+  audience (Families policy) is Harry's call (`docs/play-store.md`).
 - Uptime: dash watches production at the new address (`shared/monitors.ts`,
   live since dash's ff of 20261209 at 3800087, version 2b77d6af; first
   check up, HTTP 200).
@@ -100,6 +108,8 @@ frame.
 | `tools/deploy-gate.mjs` | refuses a deploy that isn't exactly the remote branch |
 | `tools/icons/` | the icon master (`art.svg.mjs`) and `npm run icons` |
 | `tools/test/shots.mjs` | the browser drive and screenshots |
+| `android/`, `tools/play/build.mjs`, `shared/play.ts` | the Google Play app (a Trusted Web Activity, Bubblewrap): the two apps' manifests, `npm run play:build -- <dev\|production>`, package ids and signing fingerprints; runbook `docs/play-store.md` |
+| `src/lib/playStore.ts`, `playApp.ts` | the menu's Google Play badge: Android browsers only, never in the app, hidden until `storeUrl` is set |
 | `tools/test/moved.mjs` | the address move in a real browser: an install at the old address ends up at the new one |
 
 ## Build, test, verify
