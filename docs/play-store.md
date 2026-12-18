@@ -95,9 +95,9 @@ production serves its asset links, which comes with the next ff.
    → App signing) to a session. It goes into `shared/play.ts`, production
    `fingerprints`, beside the upload key; a deploy puts it in
    `assetlinks.json`. Until then the Play-installed app shows a browser bar.
-6. **Store listing**: short and full description, the 512 px icon
-   (`public/icon-512.png`), a 1024 × 500 feature graphic, phone screenshots
-   (`npm run shots` makes Pixel ones).
+6. **Store listing**: everything is in `docs/play-listing.md` (the copy,
+   the Data safety answers) and `android/listing/` (feature graphic, phone
+   and tablet screenshots, made by `node tools/play/listing-shots.mjs`).
 7. Once the listing is live, its address goes into `shared/play.ts`
    (`storeUrl`), which turns on the menu's badge for Android browsers.
 
@@ -114,3 +114,18 @@ the device. The questions left are the same as Merino's:
   it.
 - **Links out**: on Android browsers only, the Play badge leaves the game.
   Inside the app nothing links out.
+
+## Play Console warnings you can leave
+
+Play flags three "recommended actions" on every Bubblewrap release (seen on
+Merino, 20261218). None blocks a rollout, and none is ours to fix:
+
+- **Edge-to-edge may not display for all users** and **deprecated APIs or
+  parameters for edge-to-edge**: the old status and navigation bar colour
+  calls are inside androidbrowserhelper, the TWA library Bubblewrap builds
+  on. 2.8.0 is the newest release, so the fix arrives when Google updates
+  it; rebuild then.
+- **Improve memory and performance with R8**: R8 already runs
+  (`minifyEnabled true` in the generated `build.gradle`). The wrapper is
+  about 1.2 MB and the game runs in Chrome, so there is next to nothing for
+  R8 to shrink.
