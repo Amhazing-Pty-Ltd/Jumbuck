@@ -8,9 +8,6 @@ All notable changes to Jumbuck (repo `Amhazing-Pty-Ltd/Jumbuck`, hosts
 
 ### Deploy steps
 
-- **On the next ff:** production starts serving
-  `/.well-known/assetlinks.json` for `com.amhazinggames.jumbuck`. Check it
-  after the deploy (`curl -s https://jumbuck.amhazinggames.com/.well-known/assetlinks.json`).
 - **After the first Play upload:** add Play's app signing SHA-256 to
   `shared/play.ts` (production `fingerprints`) and deploy production, or the
   Play-installed app shows a browser bar.

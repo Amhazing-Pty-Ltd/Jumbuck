@@ -51,18 +51,19 @@ Brand: adopted md-claude brand change 20261208-one-yellow
   Default branch `dev`.
 - **Last cut: v0.2.0** (20261209): sound, kelpies, the turning paddock, the
   cog and the corner button. The release branch `v0.2.0` sits at 4912854;
-  `v0.1.0` at 800cd6a. **Last ff: 4912854** (20261209, the cut's own ff).
+  `v0.1.0` at 800cd6a. **Last ff: a9e57c9** (20261218: the Google Play app; production version 4a87eef4).
 - **Both environments are live**, deployed by hand from the session, and
-  both run 4912854: production at `jumbuck.amhazinggames.com` (version
-  bb5aef3e) and dev at `jumbuck-dev.amhazinggames.com` (version 4734953f).
+  both run a9e57c9 (20261218): production at `jumbuck.amhazinggames.com`
+  (version 4a87eef4) and dev at `jumbuck-dev.amhazinggames.com` (version
+  4d8d7ba9).
   `jball.` and `jball-dev.` redirect to them, and `tools/test/moved.mjs`
   proved an installed copy moves itself on both. The drive passed 89/89
   against each.
 - No accounts, no D1, no leaderboard yet: the Worker serves the PWA, answers
   `/api/health` and keeps dev out of search.
 - **Google Play app** (20261218, Merino's pattern): a Trusted Web Activity,
-  so the store app is the live site and every ff reaches it. Built and on
-  dev, not yet on Play: the Amhazing organisation account (shared with
+  so the store app is the live site and every ff reaches it. Built, and both
+  sites serve their asset links (Google's check: linked); not yet on Play: the Amhazing organisation account (shared with
   Merino) needs a D-U-N-S number first. Never set
   `enableSiteSettingsShortcut` false (the app crashes at launch). The
   upload keystore is Harry's and never in git; Play's app signing
