@@ -104,16 +104,11 @@ production serves its asset links, which comes with the next ff.
 ## Target audience: to settle before step 3
 
 Not yet decided for Jumbuck. If the audience includes children (as
-Merino's does), Google's Families policy applies. Jumbuck is simpler than
-Merino here: no sign-in, no ads, nothing for sale, and best scores stay on
-the device. The questions left are the same as Merino's:
-
-- **Cloudflare Web Analytics**: the zone's automatic beacon reaches every
-  page on a first load, the app's included. Whether it counts as an
-  analytics SDK under the policy, and what the data safety form says about
-  it.
-- **Links out**: on Android browsers only, the Play badge leaves the game.
-  Inside the app nothing links out.
+Merino's does), Google's Families policy applies. Jumbuck has an easy case:
+no sign-in, no ads, nothing for sale, no analytics (Cloudflare's was turned
+off for the zone, 20261218), and best scores stay on the device. The one
+link out is the Play badge, shown only in Android browsers, never in the
+app.
 
 ## Play Console warnings you can leave
 

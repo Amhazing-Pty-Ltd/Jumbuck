@@ -12,6 +12,11 @@ All notable changes to Jumbuck (repo `Amhazing-Pty-Ltd/Jumbuck`, hosts
   `shared/play.ts` (production `fingerprints`) and deploy production, or the
   Play-installed app shows a browser bar.
 
+### Changed
+
+- The security policy no longer allows Cloudflare's analytics hosts: Web
+  Analytics is off for the zone, so the game sends nothing anywhere.
+
 ### Added
 
 - The Android app for Google Play: a Trusted Web Activity (Bubblewrap) that

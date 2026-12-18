@@ -67,7 +67,7 @@ Brand: adopted md-claude brand change 20261208-one-yellow
   Merino) needs a D-U-N-S number first. Never set
   `enableSiteSettingsShortcut` false (the app crashes at launch). The
   upload keystore is Harry's and never in git; Play's app signing
-  fingerprint goes into `shared/play.ts` after the first upload. The target
+  fingerprint goes into `shared/play.ts` after the first upload. Data safety: no data collected (`docs/play-listing.md`). The target
   audience (Families policy) is Harry's call (`docs/play-store.md`).
 - Uptime: dash watches production at the new address (`shared/monitors.ts`,
   live since dash's ff of 20261209 at 3800087, version 2b77d6af; first
@@ -171,15 +171,13 @@ and name the guide ids in the devlog fragment. Never run the upstream
   `aria-label` (the direction button's label names the current direction).
 - Mantine modals fade in: wait ~350 ms before a screenshot.
 - The Worker entry exports only its default (`worker/entry.test.ts`).
-- **The `amhazinggames.com` zone has Web Analytics automatic setup on**, and
-  Cloudflare injects its beacon into our HTML at the edge, in both
-  environments. The CSP allows `static.cloudflareinsights.com` (script) and
-  `cloudflareinsights.com` (connect); take those out and every page logs a
-  CSP refusal, which fails the drive. Only a first load counts: after that
-  the service worker serves its own `index.html`, which has no beacon. Only
-  the live site shows this; `wrangler dev` injects nothing, so run
-  `BASE=https://jumbuck-dev.amhazinggames.com OUT=shots/live npm run shots`
-  after a deploy.
+- **No analytics** (Harry turned off Web Analytics automatic setup for the
+  `amhazinggames.com` zone, 20261218, so the Play Data safety form can say
+  "no data collected"). The CSP no longer allows `cloudflareinsights.com`,
+  so if the zone's automatic setup is ever switched back on, every first
+  load logs a CSP refusal and the live drive fails: that is the alarm, not
+  a reason to widen the CSP. Check the live site after a deploy anyway:
+  `BASE=https://jumbuck-dev.amhazinggames.com OUT=shots/live npm run shots`.
 - **The first addresses redirect, so every request runs the Worker** (both
   environments: `run_worker_first: true`, because it matches paths, not
   hosts). On `jball.` and `jball-dev.` the Worker (`worker/routes.ts`,
