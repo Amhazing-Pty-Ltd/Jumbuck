@@ -8,7 +8,7 @@
 import { playAppFor } from '../../shared/play'
 import { openedByPlayApp, type PlayContext } from './playApp'
 
-export { offerPlayApp } from './playApp'
+export { keepSavesHere, offerPlayApp } from './playApp'
 
 const KEY = 'jumbuck-play-app'
 
@@ -18,16 +18,26 @@ function isAndroid(): boolean {
   return /Android/i.test(navigator.userAgent)
 }
 
-/** Reads (and remembers for this window) whether we run inside the Play app. Call once at start-up. */
+/**
+ * Reads (and remembers for this window) whether we run inside the Play app.
+ * Call once at start-up. Every launch of the Play app carries app=play, a
+ * shared link opened in the app included (tools/play/launcher.mjs).
+ */
 export function playContext(): PlayContext {
   let inPlayApp = false
+  let installed = false
+  try {
+    // An installed copy of the web app is already an app: no store link there either.
+    installed = matchMedia('(display-mode: standalone)').matches
+  } catch {
+    // No media queries: not installed.
+  }
   try {
     if (openedByPlayApp(location.search, document.referrer)) sessionStorage.setItem(KEY, '1')
     inPlayApp = sessionStorage.getItem(KEY) === '1'
-    // An installed copy of the web app is already an app: no store link there either.
-    if (matchMedia('(display-mode: standalone)').matches) inPlayApp = true
   } catch {
-    // Storage refused: treat the page as the browser's.
+    // Storage refused: still honour this load's own mark.
+    inPlayApp = openedByPlayApp(location.search, document.referrer)
   }
   if (new URLSearchParams(location.search).has('app')) {
     // Tidy the address: the mark has done its job.
@@ -36,6 +46,6 @@ export function playContext(): PlayContext {
     history.replaceState(history.state, '', url.pathname + url.search + url.hash)
   }
   const env = location.hostname === 'jumbuck.amhazinggames.com' ? 'production' : 'dev'
-  return { storeUrl: playAppFor(env).storeUrl, android: isAndroid(), inPlayApp }
+  return { storeUrl: playAppFor(env).storeUrl, android: isAndroid(), inPlayApp, installed }
 }
 

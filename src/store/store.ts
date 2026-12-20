@@ -26,3 +26,20 @@ export function startPersistence(): Promise<void> {
   })()
   return started
 }
+
+/**
+ * Asks the browser not to clear saved scores and settings when the phone runs
+ * short of space. Called only where an installed app makes the phone the only
+ * copy (src/lib/playApp.ts, keepSavesHere): Chrome grants or refuses without a
+ * word, but Firefox asks the player. Best effort, once per load.
+ */
+export async function askToKeepSaves(): Promise<void> {
+  try {
+    const storage = navigator.storage
+    if (!storage?.persist || (await storage.persisted())) return
+    if (navigator.webdriver) performance.mark('store:persist')
+    await storage.persist()
+  } catch {
+    // Not offered here: saves stay best effort.
+  }
+}

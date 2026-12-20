@@ -13,11 +13,11 @@ import { KEEP, SCORES_TABLE, overflow, placeFor, ranked } from './lib/scores'
 import { useControlSettings, useIsTouch } from './lib/settings'
 import { setIdle } from './lib/update'
 import { sfx } from './sound/sfx'
-import { store } from './store/store'
+import { askToKeepSaves, store } from './store/store'
 import { HowToPlay } from './ui/HowToPlay'
 import { DirButton, Hud } from './ui/Hud'
 import { SettingsPanel } from './ui/Settings'
-import { offerPlayApp, playContext } from './lib/playStore'
+import { keepSavesHere, offerPlayApp, playContext } from './lib/playStore'
 
 type Screen = 'menu' | 'play' | 'paused' | 'cleared' | 'over'
 
@@ -48,6 +48,10 @@ export default function App(): ReactElement {
   const [menuSettings, setMenuSettings] = useState(false)
   const controls = useControlSettings()
   const [playApp] = useState(playContext)
+  // Saves live only on the phone in an installed app: ask the browser to keep them.
+  useEffect(() => {
+    if (keepSavesHere(playApp)) void askToKeepSaves()
+  }, [playApp])
   const touch = useIsTouch()
   // What the cleared and game-over dialogs show, copied when the event lands so
   // a dialog fading out never shows the next game's numbers.

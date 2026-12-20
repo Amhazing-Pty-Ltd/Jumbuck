@@ -41,7 +41,7 @@ Brand: adopted md-claude brand change 20261208-one-yellow
   compiles the working tree as it stands. Steps in `docs/changelog.md` →
   Deploy procedure.
 
-## Current state (20261209)
+## Current state (20261220)
 
 - The GitHub repo is **`Amhazing-Pty-Ltd/Jumbuck`** (renamed from `JBall`
   on 20261207; the old name redirects, and a restarted session's clone can
@@ -51,25 +51,27 @@ Brand: adopted md-claude brand change 20261208-one-yellow
   Default branch `dev`.
 - **Last cut: v0.2.0** (20261209): sound, kelpies, the turning paddock, the
   cog and the corner button. The release branch `v0.2.0` sits at 4912854;
-  `v0.1.0` at 800cd6a. **Last ff: a9e57c9** (20261218: the Google Play app; production version 4a87eef4).
-- **Both environments are live**, deployed by hand from the session, and
-  both run a9e57c9 (20261218): production at `jumbuck.amhazinggames.com`
-  (version 4a87eef4) and dev at `jumbuck-dev.amhazinggames.com` (version
-  4d8d7ba9).
+  `v0.1.0` at 800cd6a. **Last ff: 2c26789** (20261220: Play's signing key in production's asset links; production version 9869534f).
+- **Both environments are live**, deployed by hand from the session:
+  production at `jumbuck.amhazinggames.com` runs 2c26789 (version 9869534f,
+  20261220) and dev at `jumbuck-dev.amhazinggames.com` runs `dev`'s tip.
   `jball.` and `jball-dev.` redirect to them, and `tools/test/moved.mjs`
-  proved an installed copy moves itself on both. The drive passed 89/89
-  against each.
+  proved an installed copy moves itself on both. The drive passed against
+  each.
 - No accounts, no D1, no leaderboard yet: the Worker serves the PWA, answers
   `/api/health` and keeps dev out of search.
 - **Google Play app** (20261218, Merino's pattern): a Trusted Web Activity,
   so the store app is the live site and every ff reaches it. Built, and both
-  sites serve their asset links (Google's check: linked). On Play in
-  internal testing since 20261218 (the first bundle uploaded). Never set
+  sites serve their asset links (Google's check: linked, for the upload
+  key and Play's app signing key alike, since the ff of 20261220). On Play
+  in internal testing since 20261218 (version 20000). Never set
   `enableSiteSettingsShortcut` false (the app crashes at launch). The
-  upload keystore is Harry's and never in git; Play's app signing
-  fingerprint (65:92:F7…) is in `shared/play.ts` beside the upload key
-  (20261218; on dev, production gets it at the next ff). Data safety: no data collected (`docs/play-listing.md`). The target
-  audience (Families policy) is Harry's call (`docs/play-store.md`).
+  upload keystore is Harry's and never in git. `npm run play:build` marks
+  every launch with `app=play` (`tools/play/launcher.mjs`, proved in the
+  built APK), and the app asks the browser to keep the saves; the next
+  upload is build 20001. Data safety: no data collected
+  (`docs/play-listing.md`). Audience: **includes children** (Harry,
+  20261220), so the Families policy applies (`docs/play-store.md`).
 - Uptime: dash watches production at the new address (`shared/monitors.ts`,
   live since dash's ff of 20261209 at 3800087, version 2b77d6af; first
   check up, HTTP 200).
@@ -111,7 +113,8 @@ frame.
 | `tools/icons/` | the icon master (`art.svg.mjs`) and `npm run icons` |
 | `tools/test/shots.mjs` | the browser drive and screenshots |
 | `android/`, `tools/play/build.mjs`, `shared/play.ts` | the Google Play app (a Trusted Web Activity, Bubblewrap): the two apps' manifests, `npm run play:build -- <dev\|production>`, package ids and signing fingerprints; runbook `docs/play-store.md` |
-| `src/lib/playStore.ts`, `playApp.ts` | the menu's Google Play badge: Android browsers only, never in the app, hidden until `storeUrl` is set |
+| `tools/play/launcher.mjs` | marks every Play app launch with `app=play`, and proves it in the built APK |
+| `src/lib/playStore.ts`, `playApp.ts` | where the page runs: the menu's Google Play badge (Android browsers only, never in the app, hidden until `storeUrl` is set) and whether to ask the browser to keep the saves |
 | `tools/test/moved.mjs` | the address move in a real browser: an install at the old address ends up at the new one |
 
 ## Build, test, verify

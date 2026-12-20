@@ -22,7 +22,14 @@ time. Readers check this file **plus** any unconsolidated fragments.
 - Save a run in progress so a reload or a phone call doesn't end it.
 - A leaderboard with accounts (the Insignia pattern: Better Auth, Google
   sign-in, D1, and a server replay of the run from its seed and moves, which
-  the deterministic engine already allows).
+  the deterministic engine already allows). On Play that brings Google's
+  account deletion rule, a Data safety entry and the Families limits on
+  sign-in for children; Merino keeps sign-in out of its Play app for that
+  reason (its `docs/play-store.md`). Decide for the Play app before
+  building it.
+- Export and import of saves (best scores, settings) as a file, so a player
+  can move them or keep them safe from a cleared browser. Harry, 20261220:
+  not now, backlog it.
 - More paddock life as levels climb: a faster ram, a dog that pushes
   jumbucks, gates.
 - Settle the name. "Jumbuck" is the working title; it lives in

@@ -8,16 +8,17 @@ All notable changes to Jumbuck (repo `Amhazing-Pty-Ltd/Jumbuck`, hosts
 
 ### Deploy steps
 
-- **On the next ff:** production's asset links gain Play's app signing key
-  (done in `shared/play.ts`). After the deploy, check
-  `/.well-known/assetlinks.json` lists both keys and Google's
-  `assetlinks:check` says `linked` for Play's key, or the Play-installed app
-  keeps its browser bar.
+- **After the next ff:** upload build 20001 to Play
+  (`npm run play:build -- production 1`, with the upload key): it carries
+  the launch mark. (Play's signing key reached production's asset links
+  with the ff of 20261220; Google's check says linked.)
 
 ### Changed
 
 - The security policy no longer allows Cloudflare's analytics hosts: Web
   Analytics is off for the zone, so the game sends nothing anywhere.
+- With session storage refused, a page the Play app opened still honours
+  its own `app=play` mark, so the badge stays out of the app.
 
 ### Added
 
@@ -28,6 +29,11 @@ All notable changes to Jumbuck (repo `Amhazing-Pty-Ltd/Jumbuck`, hosts
   Runbook: `docs/play-store.md`.
 - A "Get it on Google Play" badge on the menu, for Android browsers only,
   never inside the app; hidden until the store listing exists.
+- Every launch of the Play app is marked with `app=play`, shared links
+  included: `npm run play:build` patches Bubblewrap's launcher and proves
+  the patch in the built APK (`tools/play/launcher.mjs`).
+- Inside the Play app, and in an installed copy, the game asks the browser
+  to keep its saves (`navigator.storage.persist()`).
 
 ### Deploy procedure (standing)
 

@@ -595,12 +595,33 @@ async function phone(browser, label, device, scheme) {
   await ctx.close()
 }
 
+/**
+ * The Play app (a TWA) opens /?app=play. Inside it the page tidies the mark
+ * from the address and asks the browser to keep the saves; in an ordinary tab
+ * it leaves storage to the browser.
+ */
+async function playApp(browser) {
+  for (const [label, path, inApp] of [['play-browser', '/', false], ['play-app', '/?app=play', true]]) {
+    const ctx = await browser.newContext({ ...devices['Pixel 7'], colorScheme: 'light' })
+    const page = await ctx.newPage()
+    watchErrors(page, label)
+    await page.goto(`${BASE}${path}`)
+    await settle(page, 800)
+    if (inApp) check(new URL(page.url()).search === '', `${label}: the app mark is tidied from the address`)
+    const keep = await page.evaluate(async () => ({ asked: performance.getEntriesByName('store:persist').length, kept: await navigator.storage.persisted() }))
+    check(inApp ? keep.asked > 0 || keep.kept : keep.asked === 0,
+      `${label}: ${inApp ? 'asks the browser to keep saves' : 'leaves saves to the browser'} (asked ${keep.asked}, kept ${keep.kept})`)
+    await ctx.close()
+  }
+}
+
 const browser = await chromium.launch()
 try {
   await desktop(browser)
   await phone(browser, 'phone', devices['iPhone 13'], 'light')
   await phone(browser, 'phone-landscape', devices['iPhone 13 landscape'], 'light')
   await phone(browser, 'phone-dark', devices['Pixel 7'], 'dark')
+  await playApp(browser)
 } finally {
   await browser.close()
 }

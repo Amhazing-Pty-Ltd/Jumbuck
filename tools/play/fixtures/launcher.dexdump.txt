@@ -1,0 +1,143 @@
+  Class descriptor  : 'Lcom/amhazinggames/jumbuck/dev/LauncherActivity;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Lcom/google/androidbrowserhelper/trusted/a;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lcom/amhazinggames/jumbuck/dev/LauncherActivity;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+06902c:                                        |[06902c] com.amhazinggames.jumbuck.dev.LauncherActivity.<init>:()V
+06903c: 7010 1917 0000                         |0000: invoke-direct {v0}, Lcom/google/androidbrowserhelper/trusted/a;.<init>:()V // method@1719
+069042: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=1
+        0x0001 line=2
+        0x0002 line=3
+        0x0003 line=4
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/amhazinggames/jumbuck/dev/LauncherActivity;
+
+  Virtual methods   -
+    #0              : (in Lcom/amhazinggames/jumbuck/dev/LauncherActivity;)
+      name          : 'j'
+      type          : '()Landroid/net/Uri;'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 3
+      insns size    : 35 16-bit code units
+068fd4:                                        |[068fd4] com.amhazinggames.jumbuck.dev.LauncherActivity.j:()Landroid/net/Uri;
+068fe4: 6f10 2317 0300                         |0000: invoke-super {v3}, Lcom/google/androidbrowserhelper/trusted/a;.j:()Landroid/net/Uri; // method@1723
+068fea: 0c00                                   |0003: move-result-object v0
+068fec: 3800 1e00                              |0004: if-eqz v0, 0022 // +001e
+068ff0: 6e10 1408 0000                         |0006: invoke-virtual {v0}, Landroid/net/Uri;.isHierarchical:()Z // method@0814
+068ff6: 0a01                                   |0009: move-result v1
+068ff8: 3801 1800                              |000a: if-eqz v1, 0022 // +0018
+068ffc: 1a01 090b                              |000c: const-string v1, "app" // string@0b09
+069000: 6e20 1108 1000                         |000e: invoke-virtual {v0, v1}, Landroid/net/Uri;.getQueryParameter:(Ljava/lang/String;)Ljava/lang/String; // method@0811
+069006: 0c02                                   |0011: move-result-object v2
+069008: 3902 1000                              |0012: if-nez v2, 0022 // +0010
+06900c: 6e10 0708 0000                         |0014: invoke-virtual {v0}, Landroid/net/Uri;.buildUpon:()Landroid/net/Uri$Builder; // method@0807
+069012: 0c00                                   |0017: move-result-object v0
+069014: 1a02 0c10                              |0018: const-string v2, "play" // string@100c
+069018: 6e30 0208 1002                         |001a: invoke-virtual {v0, v1, v2}, Landroid/net/Uri$Builder;.appendQueryParameter:(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder; // method@0802
+06901e: 0c00                                   |001d: move-result-object v0
+069020: 6e10 0408 0000                         |001e: invoke-virtual {v0}, Landroid/net/Uri$Builder;.build:()Landroid/net/Uri; // method@0804
+069026: 0c00                                   |0021: move-result-object v0
+069028: 1100                                   |0022: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=1
+        0x0001 line=2
+        0x0002 line=3
+        0x0003 line=4
+        0x0004 line=5
+        0x0005 line=6
+        0x0006 line=7
+        0x0007 line=8
+        0x0008 line=9
+        0x0009 line=10
+        0x000a line=11
+        0x000b line=12
+        0x000c line=13
+        0x000d line=14
+        0x000e line=15
+        0x000f line=16
+        0x0010 line=17
+        0x0011 line=18
+        0x0012 line=19
+        0x0013 line=20
+        0x0014 line=21
+        0x0015 line=22
+        0x0016 line=23
+        0x0017 line=24
+        0x0018 line=25
+        0x0019 line=26
+        0x001a line=27
+        0x001b line=28
+        0x001c line=29
+        0x001d line=30
+        0x001e line=31
+        0x001f line=32
+        0x0020 line=33
+        0x0021 line=34
+        0x0022 line=35
+      locals        :
+        0x0000 - 0x0023 reg=3 this Lcom/amhazinggames/jumbuck/dev/LauncherActivity;
+
+    #1              : (in Lcom/amhazinggames/jumbuck/dev/LauncherActivity;)
+      name          : 'onCreate'
+      type          : '(Landroid/os/Bundle;)V'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 4
+      ins           : 2
+      outs          : 2
+      insns size    : 18 16-bit code units
+069044:                                        |[069044] com.amhazinggames.jumbuck.dev.LauncherActivity.onCreate:(Landroid/os/Bundle;)V
+069054: 6f20 2917 3200                         |0000: invoke-super {v2, v3}, Lcom/google/androidbrowserhelper/trusted/a;.onCreate:(Landroid/os/Bundle;)V // method@1729
+06905a: 6003 3002                              |0003: sget v3, Landroid/os/Build$VERSION;.SDK_INT:I // field@0230
+06905e: 1300 1a00                              |0005: const/16 v0, #int 26 // #1a
+069062: 12f1                                   |0007: const/4 v1, #int -1 // #ff
+069064: 3703 0600                              |0008: if-le v3, v0, 000e // +0006
+069068: 6e20 3706 1200                         |000a: invoke-virtual {v2, v1}, Landroid/app/Activity;.setRequestedOrientation:(I)V // method@0637
+06906e: 0e00                                   |000d: return-void
+069070: 6e20 3706 1200                         |000e: invoke-virtual {v2, v1}, Landroid/app/Activity;.setRequestedOrientation:(I)V // method@0637
+069076: 0e00                                   |0011: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=1
+        0x0001 line=2
+        0x0002 line=3
+        0x0003 line=4
+        0x0004 line=5
+        0x0005 line=6
+        0x0006 line=7
+        0x0007 line=8
+        0x0008 line=9
+        0x0009 line=10
+        0x000a line=11
+        0x000b line=12
+        0x000c line=13
+        0x000d line=14
+        0x000e line=15
+        0x000f line=16
+        0x0010 line=17
+        0x0011 line=18
+      locals        :
+        0x0000 - 0x0012 reg=2 this Lcom/amhazinggames/jumbuck/dev/LauncherActivity;
+        0x0000 - 0x0012 reg=3 (null) Landroid/os/Bundle;
+
+  source_file_idx   : 2270 (SourceFile)
+
+Class #821            -
