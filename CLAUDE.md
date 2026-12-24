@@ -51,10 +51,10 @@ Brand: adopted md-claude brand change 20261208-one-yellow
   Default branch `dev`.
 - **Last cut: v0.2.0** (20261209): sound, kelpies, the turning paddock, the
   cog and the corner button. The release branch `v0.2.0` sits at 4912854;
-  `v0.1.0` at 800cd6a. **Last ff: 2c26789** (20261220: Play's signing key in production's asset links; production version 9869534f).
+  `v0.1.0` at 800cd6a. **Last ff: df5d91e** (20261224: every Play launch marked as the app, saves kept; production version 69ae8432).
 - **Both environments are live**, deployed by hand from the session:
-  production at `jumbuck.amhazinggames.com` runs 2c26789 (version 9869534f,
-  20261220) and dev at `jumbuck-dev.amhazinggames.com` runs `dev`'s tip.
+  production at `jumbuck.amhazinggames.com` runs df5d91e (version 69ae8432,
+  20261224) and dev at `jumbuck-dev.amhazinggames.com` runs `dev`'s tip.
   `jball.` and `jball-dev.` redirect to them, and `tools/test/moved.mjs`
   proved an installed copy moves itself on both. The drive passed against
   each.

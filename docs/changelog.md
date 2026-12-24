@@ -8,10 +8,10 @@ All notable changes to Jumbuck (repo `Amhazing-Pty-Ltd/Jumbuck`, hosts
 
 ### Deploy steps
 
-- **After the next ff:** upload build 20001 to Play
-  (`npm run play:build -- production 1`, with the upload key): it carries
-  the launch mark. (Play's signing key reached production's asset links
-  with the ff of 20261220; Google's check says linked.)
+- **Upload build 20001 to Play** (built 20261224 from df5d91e with
+  `npm run play:build -- production 1`, signed by the upload key): it
+  carries the launch mark. Production serves df5d91e since the ff of
+  20261224, and Google's check says linked for Play's signing key.
 
 ### Changed
 
