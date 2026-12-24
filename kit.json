@@ -1,0 +1,13 @@
+{
+  "from": "62455a4b424812a2b971db1a5bf61535e01807f7",
+  "files": {
+    "tools/kit.mjs": {
+      "master": "kit/kit/kit.mjs",
+      "sha256": "d5f7471767fef8f365128c94f7546cc62077352a44fb574650347c41e513ee76"
+    },
+    "tools/deploy/deploy.sh": {
+      "master": "kit/deploy/deploy.sh",
+      "sha256": "d7ad9e0c523e8f84b80326ed00d6220164ea1b923ddf704b678d8715ccbaf340"
+    }
+  }
+}

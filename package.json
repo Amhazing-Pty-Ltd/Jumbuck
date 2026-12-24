@@ -9,7 +9,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "tsc -b --noEmit",
-    "test": "vitest run",
+    "test": "node tools/kit.mjs check && vitest run",
     "test:watch": "vitest",
     "worker:dev": "wrangler dev",
     "shots": "node tools/test/shots.mjs",
