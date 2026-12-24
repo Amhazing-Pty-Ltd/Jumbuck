@@ -17,10 +17,8 @@
     "icons": "node tools/icons/render.mjs",
     "sounds": "node tools/sounds/render.mjs",
     "play:build": "node tools/play/build.mjs",
-    "predeploy:dev": "node tools/deploy-gate.mjs dev",
-    "deploy:dev": "wrangler deploy --env=\"\"",
-    "predeploy:production": "node tools/deploy-gate.mjs main",
-    "deploy:production": "wrangler deploy --env production"
+    "deploy:dev": "bash tools/deploy/deploy.sh dev",
+    "deploy:production": "bash tools/deploy/deploy.sh production"
   },
   "dependencies": {
     "@mantine/core": "9.8.3",

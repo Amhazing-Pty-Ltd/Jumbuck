@@ -75,7 +75,7 @@ export async function routeRequest(request: Request, env: Env): Promise<Response
   const url = new URL(request.url)
   if (MOVED_HOSTS.has(url.hostname)) return moved(url, env)
   if (url.pathname === '/api/health') {
-    return json({ ok: true, app: 'jball', env: env.APP_ENV, version: APP_VERSION })
+    return json({ ok: true, app: 'jball', env: env.APP_ENV, version: APP_VERSION, build: env.BUILD })
   }
   if (url.pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404)
   if (url.pathname === '/robots.txt') return robots(env)

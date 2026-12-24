@@ -39,7 +39,7 @@ All notable changes to Jumbuck (repo `Amhazing-Pty-Ltd/Jumbuck`, hosts
 
 - Both environments are deployed by hand: Workers Builds is not connected,
   so pushing `dev` or `main` deploys nothing. Each deploy is a bare command,
-  and npm runs `tools/deploy-gate.mjs` first: HEAD must be exactly the
+  and it runs `tools/deploy/deploy.sh`: HEAD must be exactly the
   remote branch with a clean tree, or it refuses.
 - **After landing on `dev`:** check out `origin/dev`, then
   `npm run deploy:dev`. Check

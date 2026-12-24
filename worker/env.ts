@@ -4,6 +4,8 @@ export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
   /** "dev" or "production". */
   APP_ENV: string
+  /** The commit that is live. tools/deploy/deploy.sh sets it; undefined in local dev. */
+  BUILD?: string
   /** The site's own URL. Links handed to people are built from this, never from the request Host. */
   APP_URL: string
 }

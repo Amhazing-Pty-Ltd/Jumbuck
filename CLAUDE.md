@@ -36,9 +36,10 @@ Brand: adopted md-claude brand change 20261208-one-yellow
 - **Deploys are by hand**: Workers Builds is not connected, so a push deploys
   nothing. Redeploy dev with `npm run deploy:dev` after landing, and
   production with `npm run deploy:production` after each ff, each as a bare
-  command. npm runs `tools/deploy-gate.mjs` first: HEAD must be exactly
-  `origin/dev` (or `origin/main`) with a clean tree, because the build
-  compiles the working tree as it stands. Steps in `docs/changelog.md` →
+  command. Both run `tools/deploy/deploy.sh`, the house command (master copy
+  in md-claude `kit/deploy/`, so don't edit it here). It refuses unless HEAD is
+  exactly `origin/dev` (or `origin/main`) on a clean tree, runs lint and tests,
+  deploys, and waits until `/api/health` reports the commit as `build`. Steps in `docs/changelog.md` →
   Deploy procedure.
 
 ## Current state (20261220)
@@ -109,7 +110,7 @@ frame.
 | `src/ui/Settings.tsx` | the settings panel (in the cog's pause dialog and from the menu) |
 | `tools/sounds/render.mjs` | `npm run sounds`: every sound to a WAV, and every mix that can start together, failing if one would clip |
 | `tools/test/update.mjs` | the update check: a new build reaches a returning player |
-| `tools/deploy-gate.mjs` | refuses a deploy that isn't exactly the remote branch |
+| `tools/deploy/` | the house deploy command and this game's settings for it |
 | `tools/icons/` | the icon master (`art.svg.mjs`) and `npm run icons` |
 | `tools/test/shots.mjs` | the browser drive and screenshots |
 | `android/`, `tools/play/build.mjs`, `shared/play.ts` | the Google Play app (a Trusted Web Activity, Bubblewrap): the two apps' manifests, `npm run play:build -- <dev\|production>`, package ids and signing fingerprints; runbook `docs/play-store.md` |
